@@ -225,20 +225,6 @@ void IndexStep::addPackageStatusToTable(int count, ePackageState status) const {
     statusTextItem->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     MWUI->tableWidget->setItem(count, 5, statusTextItem);
     MWUI->tableWidget->setItem(count, 6, statusItem);
-    switch (status) {
-        case CLIENT_PACKAGE_STATUS_OK:
-            statusTextItem->setForeground(QBrush(Qt::darkGreen));
-            break;
-        case CLIENT_PACKAGE_STATUS_CHANGE:
-            statusTextItem->setForeground(QBrush(Qt::red));
-            break;
-        case CLIENT_PACKAGE_STATUS_LOST:
-            statusTextItem->setForeground(QBrush(Qt::darkRed));
-            break;
-        default:
-            statusTextItem->setForeground(QBrush(Qt::darkGray));
-            break;
-    }
     qDebug() << QString("The status of the package at %1th row has ben set to: <%2>").arg(count).arg(packageState2Text(status));
 }
 

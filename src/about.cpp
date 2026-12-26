@@ -29,6 +29,7 @@ void About::setVersionInfo() const {
 void About::changeEvent(QEvent * e) {
     QDialog::changeEvent(e);
     switch (e->type()) {
+        case QEvent::PaletteChange: // Reload the HTML so links use the new palette.
         case QEvent::LanguageChange:
             m_ui->retranslateUi(this);
             setVersionInfo();

@@ -6,6 +6,51 @@
 
 bool MainWindow::mIsLogVerbose = false;
 
+class MainWindow::PackageDelegate final : public QStyledItemDelegate {
+public:
+    explicit PackageDelegate(MainWindow * window)
+        : QStyledItemDelegate(window), mWindow(window) {}
+
+protected:
+    void initStyleOption(QStyleOptionViewItem * option, const QModelIndex & index) const override {
+        QStyledItemDelegate::initStyleOption(option, index);
+        if (option->state & QStyle::State_Selected) {
+            return;
+        }
+        auto & palette = option->palette;
+        if (index.column() == 5) {
+            const int status = index.siblingAtColumn(6).data().toInt();
+            const bool dark = palette.base().color().lightness() < 128;
+            palette.setColor(QPalette::Text, statusColor(status, dark));
+        }
+        else if (index.column() == 2 && index.data(Qt::UserRole).toBool()) {
+            palette.setBrush(QPalette::Text, palette.placeholderText());
+        }
+    }
+
+private:
+    QColor statusColor(int status, bool dark) const {
+        const auto color = [dark](const QColor & custom, QRgb lightColor, QRgb darkColor) {
+            if (custom.isValid()) {
+                return custom;
+            }
+            return QColor(dark ? darkColor : lightColor);
+        };
+        switch (status) {
+            case CLIENT_PACKAGE_STATUS_OK:
+                return color(mWindow->mStatusOkColor, 0x007830, 0x44aa64);
+            case CLIENT_PACKAGE_STATUS_CHANGE:
+                return color(mWindow->mStatusChangedColor, 0xc70000, 0xff6870);
+            case CLIENT_PACKAGE_STATUS_LOST:
+                return color(mWindow->mStatusLostColor, 0xa04e55, 0xc68585);
+            default:
+                return color(mWindow->mStatusUnknownColor, 0x676767, 0x92979f);
+        }
+    }
+
+    const MainWindow * mWindow;
+};
+
 MainWindow::MainWindow(QWidget * parent)
     : QMainWindow(parent),
       mUi(new Ui::MainWindow) {
@@ -65,6 +110,9 @@ MainWindow::MainWindow(QWidget * parent)
     tableHeader->setSectionResizeMode(3, QHeaderView::Fixed);    // Version
     tableHeader->setSectionResizeMode(4, QHeaderView::Fixed);    // Size
     tableHeader->setSectionResizeMode(5, QHeaderView::Fixed);    // Status
+    auto * packageDelegate = new PackageDelegate(this);
+    mUi->tableWidget->setItemDelegateForColumn(2, packageDelegate);
+    mUi->tableWidget->setItemDelegateForColumn(5, packageDelegate);
 
     //
     mUi->progressBar->setValue(0);
@@ -118,6 +166,15 @@ MainWindow::~MainWindow() {
 void MainWindow::changeEvent(QEvent* e) {
     QMainWindow::changeEvent(e);
     switch (e->type()) {
+    case QEvent::StyleChange:
+        // Qt leaves qproperty values in place when the old style sheet is removed.
+        if (qApp->styleSheet().isEmpty()) {
+            mStatusOkColor = QColor();
+            mStatusChangedColor = QColor();
+            mStatusLostColor = QColor();
+            mStatusUnknownColor = QColor();
+        }
+        break;
     case QEvent::LanguageChange:
         mUi->retranslateUi(this);
         if (mIsSimDirCustom) {

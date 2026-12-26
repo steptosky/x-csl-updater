@@ -98,7 +98,7 @@ void PackageAdditionalInfo::httpRequestFinished(QNetworkReply *inReply) {
 		packInfo.ShortInfo = tr("There is no information...");
 		mPackInfo.push_back(packInfo);
 		QTableWidgetItem *Item = new QTableWidgetItem(packInfo.ShortInfo);
-		Item->setForeground(QBrush(Qt::lightGray));
+		Item->setData(Qt::UserRole, true); // Missing description
 		mMainUi->tableWidget->setItem(row, 2, Item);
 
 		// error details

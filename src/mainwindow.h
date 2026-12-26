@@ -19,6 +19,10 @@ class MainWindow;
 
 class MainWindow final : public QMainWindow {
 Q_OBJECT
+    Q_PROPERTY(QColor statusOkColor MEMBER mStatusOkColor)
+    Q_PROPERTY(QColor statusChangedColor MEMBER mStatusChangedColor)
+    Q_PROPERTY(QColor statusLostColor MEMBER mStatusLostColor)
+    Q_PROPERTY(QColor statusUnknownColor MEMBER mStatusUnknownColor)
 
 public:
     static bool mIsLogVerbose;
@@ -53,6 +57,12 @@ private slots:
 
 //-------------------------------------------------------------------------
 private:
+    class PackageDelegate;
+    QColor mStatusOkColor;
+    QColor mStatusChangedColor;
+    QColor mStatusLostColor;
+    QColor mStatusUnknownColor;
+
     AltitudeDefs * mAltitudeDefs = nullptr;
 
     bool mIsSimDirCustom = false;

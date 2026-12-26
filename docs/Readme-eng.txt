@@ -69,6 +69,16 @@ Installing or updating CSL packages (all systems)
 5. Click "Update" and wait for the operation to finish.
 
 --------------------------------------------------------------------------------
+X-CSL-Updater supports Qt Style Sheets (.qss).
+Learn more at https://doc.qt.io/qt-6/stylesheet.html
+
+Custom properties for package status colors in MainWindow
+  qproperty-statusOkColor       Up-to-date
+  qproperty-statusChangedColor  Out-of-date
+  qproperty-statusLostColor     Not installed
+  qproperty-statusUnknownColor  Unknown state
+
+--------------------------------------------------------------------------------
 Command-line reference
 
   -h, --help                         Show help and exit.
