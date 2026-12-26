@@ -454,100 +454,215 @@ Note: no additional files will be installed/updated, only the X-CSL library file
         <translation>X-CSL-Updater :: Настройки</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="62"/>
+        <location filename="settings.ui" line="60"/>
         <source>Server</source>
         <translation>Сервер</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="80"/>
+        <location filename="settings.ui" line="78"/>
         <source>Server 1:</source>
         <translation>Сервер 1:</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="90"/>
+        <location filename="settings.ui" line="88"/>
         <source>Server address #1</source>
         <translation>Адрес сервера #1</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="100"/>
-        <location filename="settings.ui" line="130"/>
-        <location filename="settings.ui" line="160"/>
-        <location filename="settings.ui" line="190"/>
+        <location filename="settings.ui" line="98"/>
+        <location filename="settings.ui" line="128"/>
+        <location filename="settings.ui" line="158"/>
+        <location filename="settings.ui" line="188"/>
         <source>The program will use the selected server</source>
         <translation>Программа будет использовать указанный сервер</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="103"/>
-        <location filename="settings.ui" line="133"/>
-        <location filename="settings.ui" line="163"/>
-        <location filename="settings.ui" line="193"/>
+        <location filename="settings.ui" line="101"/>
+        <location filename="settings.ui" line="131"/>
+        <location filename="settings.ui" line="161"/>
+        <location filename="settings.ui" line="191"/>
         <source>Use</source>
         <translation>Использовать</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="113"/>
+        <location filename="settings.ui" line="111"/>
         <source>Server 2:</source>
         <translation>Сервер 2:</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="120"/>
+        <location filename="settings.ui" line="118"/>
         <source>Server address #2</source>
         <translation>Адрес сервера #2</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="143"/>
+        <location filename="settings.ui" line="141"/>
         <source>Server 3:</source>
         <translation>Сервер 3:</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="150"/>
+        <location filename="settings.ui" line="148"/>
         <source>Server address #3</source>
         <translation>Адрес сервера #3</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="173"/>
+        <location filename="settings.ui" line="171"/>
         <source>Server 4:</source>
         <translation>Сервер 4:</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="180"/>
+        <location filename="settings.ui" line="178"/>
         <source>Server address #4</source>
         <translation>Адрес сервера #4</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="205"/>
+        <location filename="settings.ui" line="203"/>
         <source>Lang</source>
         <translation>Язык</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="220"/>
+        <location filename="settings.ui" line="218"/>
         <source>Русский</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="settings.ui" line="230"/>
+        <location filename="settings.ui" line="228"/>
         <source>English</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="settings.ui" line="264"/>
+        <location filename="settings.ui" line="240"/>
+        <source>Appearance</source>
+        <translation>Внешний вид</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="246"/>
+        <source>Style:</source>
+        <translation>Стиль:</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="253"/>
+        <source>Choose how buttons, menus and other controls look. Default lets Qt choose a style for your system.</source>
+        <translation>Выберите оформление кнопок, меню и других элементов. В режиме «По умолчанию» Qt подберёт стиль для вашей системы.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="257"/>
+        <source>Default</source>
+        <translation>По умолчанию</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="265"/>
+        <source>Color Scheme:</source>
+        <translation>Цветовая схема:</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="272"/>
+        <source>Choose Light or Dark, or select System to follow your device&apos;s settings. Some styles only support one color scheme.</source>
+        <translation>Выберите светлую или тёмную схему. Системная схема следует настройкам ОС. Некоторые стили поддерживают только одну схему.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="276"/>
+        <source>System</source>
+        <translation>Системная</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="281"/>
+        <source>Light</source>
+        <translation>Светлая</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="286"/>
+        <source>Dark</source>
+        <translation>Тёмная</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="294"/>
+        <source>A Qt style sheet can override colors, fonts, borders and spacing in the selected style.</source>
+        <translation>Таблица стилей Qt позволяет изменить цвета, шрифты, рамки и отступы выбранного стиля.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="297"/>
+        <source>Custom Qt Style Sheet (.qss)</source>
+        <translation>Пользовательская таблица стилей Qt (.qss)</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="303"/>
+        <source>Apply the selected style sheet. Uncheck to stop using it without clearing the file path.</source>
+        <translation>Использовать выбранную таблицу стилей. При отключении путь к файлу остаётся в поле.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="306"/>
+        <source>Enable</source>
+        <translation>Включить</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="325"/>
+        <source>Clear the file path without deleting the style sheet.</source>
+        <translation>Очистить поле пути. Сам файл останется на диске.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="328"/>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="347"/>
+        <source>Choose a .qss file even if the custom style sheet is disabled.</source>
+        <translation>Выбрать файл .qss можно даже при отключённой таблице стилей.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="350"/>
+        <source>Browse...</source>
+        <translation>Обзор...</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="363"/>
+        <source>Enter or paste the path to a Qt style sheet (.qss).</source>
+        <translation>Введите или вставьте путь к файлу таблицы стилей Qt (.qss).</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="369"/>
+        <source>none</source>
+        <translation>файл не выбран</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="402"/>
         <source>Click to cancel changes</source>
         <translation>Нажмите для отмены изменений</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="267"/>
+        <location filename="settings.ui" line="405"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="280"/>
+        <location filename="settings.ui" line="418"/>
+        <source>Save and apply changes without closing this window.</source>
+        <translation>Сохранить и применить изменения, оставив окно открытым.</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="421"/>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <location filename="settings.ui" line="434"/>
         <source>Click to save changes</source>
         <translation>Нажмите для сохранения изменений</translation>
     </message>
     <message>
-        <location filename="settings.ui" line="283"/>
+        <location filename="settings.ui" line="437"/>
         <source>OK</source>
         <translation></translation>
+    </message>
+    <message>
+        <location filename="settings.cpp" line="62"/>
+        <source>Select a Qt style sheet</source>
+        <translation>Выберите таблицу стилей Qt</translation>
+    </message>
+    <message>
+        <location filename="settings.cpp" line="63"/>
+        <source>Qt style sheets (*.qss)</source>
+        <translation>Таблицы стилей Qt (*.qss)</translation>
     </message>
 </context>
 <context>

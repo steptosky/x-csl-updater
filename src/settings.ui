@@ -365,7 +365,7 @@
             <property name="whatsThis">
              <string/>
             </property>
-            <property name="text">
+            <property name="placeholderText">
              <string>none</string>
             </property>
            </widget>
@@ -404,6 +404,9 @@
      <property name="text">
       <string>Cancel</string>
      </property>
+     <property name="default">
+      <bool>true</bool>
+     </property>
     </widget>
    </item>
    <item row="1" column="2">
@@ -415,7 +418,7 @@
       </size>
      </property>
      <property name="toolTip">
-      <string>Click to cancel changes</string>
+      <string>Save and apply changes without closing this window.</string>
      </property>
      <property name="text">
       <string>Apply</string>

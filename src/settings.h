@@ -15,21 +15,20 @@ public:
     Settings(QWidget *parent = 0);
     ~Settings();
     void LoadSettings();
-    void SaveSettings();
 
 protected:
-    void changeEvent(QEvent *e);
-
-private slots:
-    void OkSlot();
-    void CancelSlot();
-    void LangChangedSlot(bool checked);
+    void changeEvent(QEvent *e) override;
 
 private:
     Ui::Settings *m_ui;
-    QTranslator * mTranslator = nullptr;
+    QTranslator mTranslator;
+    QString mDefaultStyle;
+    const QString mDefaultStyleSheet;
 
+    void applySettings();
+    void applyAppearance(QSettings &settings);
     void setupTranslator();
+    void setCustomQssPath(const QString &path);
 };
 
 #endif // SETTINGS_H
