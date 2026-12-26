@@ -1,6 +1,6 @@
 # Qt 6 migration
 
-**Stage 5 of 6 · GitHub Actions** · `feature/qt6`
+**Stage 6 of 6 · Final review** · `feature/qt6`
 
 Stages 1–4 are complete. Local builds produced a Windows x64 ZIP, a Linux x86_64 tar.gz and a macOS Universal DMG with Qt 6.10.3, C++17 and CMake 3.31+. The macOS app ran on Intel.
 
@@ -14,8 +14,11 @@ Stages 1–4 are complete. Local builds produced a Windows x64 ZIP, a Linux x86_
 
 ## 6. Final review
 
-- [ ] Check build and user documentation, Qt source and license notices, OS requirements and obsolete Qt 5 or VS 2019 references.
-- [ ] Discuss dark mode and readability, then review translations including dynamic messages and menus.
+- [x] Check build and user documentation, OS requirements and the license files in all three packages.
+- [x] Add OS requirements to both user guides. Update Qt 6.10.3 source links and notices using all three Qt kits and ICU 73.2. Verify the packaged documents in a local Windows ZIP.
+- [x] Verify the existing lupdate and lrelease scripts with Qt 6.10.3. All 103 translations survived. Tested language switching, external QM overrides and embedded resource updates.
 - [ ] Review the final diff and remaining limitations before closing the migration.
+
+Translation content and dark mode are outside this migration.
 
 Keep this public note in English. Omit machine details, personal paths, access information and local logs.

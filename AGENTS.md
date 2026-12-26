@@ -44,6 +44,7 @@ Treat these as generated/local output, not source:
 
 ## Notes
 
+- Make only the changes needed for the requested task. Leave correct code, comments and documentation as written. Avoid duplicating information that must be kept in sync, such as versions and license terms.
 - Prefer Command Prompt (CMD) for Windows commands and instructions. Use PowerShell only when CMD cannot do the job or would make it substantially more complicated.
 - Never remove comments that still apply, including section headings in CMake and build scripts. Keep them with the relevant code when moving it.
 - Do not change source files unless the user explicitly asks for implementation changes. First discuss the change, then wait for a clear command like "ok, do it", and only then edit source files.
