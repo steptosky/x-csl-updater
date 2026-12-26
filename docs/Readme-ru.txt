@@ -8,6 +8,7 @@ X-CSL-Package — библиотека CSL-моделей самолётов и 
 Официальный сайт проекта X-CSL-Package: https://x-csl.ru
 Copyright © 2009-2026 X-AiR Team (https://x-air.ru)
 Copyright © 2009-2026 StepToSky Team (https://steptosky.com)
+X-CSL-Updater использует Qt по лицензии GNU LGPL v3. См. Licenses/Qt-NOTICE.txt.
 
 Связаться с нами можно через форму: https://x-csl.ru/contact
 
@@ -27,12 +28,13 @@ Copyright © 2009-2026 StepToSky Team (https://steptosky.com)
 --------------------------------------------------------------------------------
 Установка и запуск
 
-Windows:
+Windows 10 версии 1809 или новее (x64), включая Windows 11
+Требуется пакет Microsoft Visual C++ Redistributable v14 (x64).
 1. Скачайте .zip-архив для Windows.
 2. Распакуйте архив в выбранную вами папку.
 3. Откройте папку с распакованными файлами и запустите X-CSL-Updater.exe.
 
-Linux:
+Linux x86_64 с X11 или Wayland (glibc 2.34 или новее, например Ubuntu 22.04)
 1. Скачайте архив .tar.gz для Linux.
 2. Распакуйте архив в выбранную вами папку.
 3. Откройте терминал в папке с распакованными файлами и выполните:
@@ -46,7 +48,7 @@ libxcb-cursor.so.0, установите пакет через менеджер 
 Чтобы узнать, каких библиотек не хватает, выполните в папке с распакованными файлами:
    LC_ALL=C ldd ./plugins/platforms/libqxcb.so | grep "not found" | sort -u
 
-macOS:
+macOS 13 или новее (Intel или Apple Silicon)
 1. Скачайте образ диска .dmg для macOS.
 2. Откройте образ и перетащите X-CSL-Updater.app в «Программы» (Applications).
 3. Запустите скопированное приложение.

@@ -8,6 +8,7 @@ Use X-CSL-Updater to install the library and keep it up to date.
 Official X-CSL-Package project website (https://x-csl.ru/?lang_id=43)
 Copyright © 2009-2026 X-AiR Team (https://x-air.ru)
 Copyright © 2009-2026 StepToSky Team (https://steptosky.com)
+X-CSL-Updater uses Qt under the GNU LGPL v3. See Licenses/Qt-NOTICE.txt.
 
 Use this form to contact us: https://x-csl.ru/contact/?lang_id=43
 
@@ -27,12 +28,13 @@ Back up your existing CSL library before testing this setup.
 --------------------------------------------------------------------------------
 Installation and startup
 
-Windows:
+Windows 10 version 1809 or later (x64), including Windows 11
+Requires the Microsoft Visual C++ v14 Redistributable (x64).
 1. Download the Windows .zip archive.
 2. Extract the archive to a folder of your choice.
 3. Open the extracted folder and run X-CSL-Updater.exe.
 
-Linux:
+Linux x86_64 with X11 or Wayland (glibc 2.34 or later, e.g. Ubuntu 22.04)
 1. Download the Linux .tar.gz archive.
 2. Extract the archive to a folder of your choice.
 3. Open a terminal in the extracted folder and run:
@@ -46,7 +48,7 @@ is missing, use your distribution's package manager to install:
 To check which libraries are missing, run this in the extracted folder:
    LC_ALL=C ldd ./plugins/platforms/libqxcb.so | grep "not found" | sort -u
 
-macOS:
+macOS 13 or later (Intel or Apple Silicon)
 1. Download the macOS .dmg disk image.
 2. Open the disk image and drag X-CSL-Updater.app to Applications.
 3. Launch the copied application.

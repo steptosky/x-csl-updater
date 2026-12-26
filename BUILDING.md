@@ -51,6 +51,7 @@ cmake --install build --config Release
 Creates packages in `Package/Packaged/`. Installation is Release-only and clears `Package/Deployed/` and `Package/Packaged/` by default.
 
 On Linux, extract the tar.gz and run `./X-CSL-Updater` from the extracted directory. The executable finds Qt in `lib/` and the X11 and Wayland plugins in `plugins/`. X11 requires the system XCB libraries, including `libxcb-cursor.so.0`.
+The Linux x86_64 release built on Ubuntu 22.04 requires glibc 2.34 or newer and a libstdc++ providing `GLIBCXX_3.4.29` and `CXXABI_1.3.13`.
 
 Or configure, rebuild, and package using a script:
 
