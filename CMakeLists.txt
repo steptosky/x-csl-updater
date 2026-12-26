@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 3.31)
 
 if (NOT DEFINED QT_PATH OR QT_PATH STREQUAL "")
     set (QT_PATH $ENV{QT_PATH})

@@ -13,8 +13,6 @@ MainWindow::MainWindow(QWidget * parent)
     mAltitudeDefs = AltitudeDefs::init(this);
     qInfo() << "Initializing for the Altitude IVAO client.";
     //
-    QCoreApplication::setApplicationName(PROGRAM_NAME);
-    QCoreApplication::setApplicationVersion(gProgramVersion);
     // setup UI
     mUi->setupUi(this);
 

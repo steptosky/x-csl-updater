@@ -1,4 +1,4 @@
-name: _Qt Build Reusable (Qt 5.15.2)
+name: _Qt Build Reusable (Qt 6)
 
 on:
   workflow_call:
@@ -9,7 +9,7 @@ on:
         required: false
         default: ""
       do_install:
-        description: "Run cmake --target install"
+        description: "Run cmake --install"
         type: boolean
         required: false
         default: false
@@ -30,17 +30,17 @@ jobs:
       matrix:
         include:
           - os: windows-2022
-            qt_arch: win64_msvc2019_64
+            qt_arch: win64_msvc2022_64
             generator: "Visual Studio 17 2022"
-            cmake_args: "-A x64 -T v142"
+            cmake_args: "-A x64"
           - os: ubuntu-22.04
-            qt_arch: gcc_64
+            qt_arch: linux_gcc_64
             generator: "Unix Makefiles"
             cmake_args: ""
-          - os: macos-15-intel
+          - os: macos-15
             qt_arch: clang_64
             generator: "Unix Makefiles"
-            cmake_args: "-DCMAKE_OSX_ARCHITECTURES=x86_64"
+            cmake_args: '-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0'
 
     runs-on: ${{ matrix.os }}
 
@@ -53,24 +53,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.source_ref != '' && inputs.source_ref || github.ref }}
           fetch-depth: 0
 
-      - name: Install Qt 5.15.2
+      - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: "5.15.2"
+          version: "6.10.3"
           arch: ${{ matrix.qt_arch }}
           cache: true
-
-      - name: Export QT_PATH
-        shell: bash
-        run: |
-          qt_path_unix="${QT_ROOT_DIR//\\//}"
-          echo "QT_PATH=${qt_path_unix}" >> "$GITHUB_ENV"
-          echo "${qt_path_unix}/bin" >> "$GITHUB_PATH"
 
       - name: Configure
         shell: bash
@@ -78,7 +71,7 @@ jobs:
           cmake -S . -B "${BUILD_DIR}" \
             -G "${{ matrix.generator }}" \
             ${{ matrix.cmake_args }} \
-            -DCMAKE_PREFIX_PATH="${QT_PATH}" \
+            -DQT_PATH="${QT_ROOT_DIR//\\//}" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX="${INSTALL_DIR}"
 
@@ -86,12 +79,6 @@ jobs:
         shell: bash
         run: |
           cmake --build "${BUILD_DIR}" --config Release --clean-first
-
-      - name: Install cqtdeployer (Linux only)
-        if: runner.os == 'Linux' && inputs.do_install
-        shell: bash
-        run: |
-          sudo snap install cqtdeployer
 
       - name: Install create-dmg (macOS only)
         if: runner.os == 'macOS' && inputs.do_install
@@ -103,13 +90,21 @@ jobs:
         if: inputs.do_install
         shell: bash
         run: |
-          cmake --build "${BUILD_DIR}" --config Release --target install
+          cmake --install "${BUILD_DIR}" --config Release
+
+      - name: Verify macOS bundle
+        if: runner.os == 'macOS' && inputs.do_install
+        shell: bash
+        run: |
+          app="$DEPLOY_DIR/$APP_NAME.app"
+          lipo "$app/Contents/MacOS/$APP_NAME" -verify_arch x86_64 arm64
+          codesign --verify --all-architectures --deep --strict "$app"
 
       - name: Upload artifacts
         if: inputs.do_install && inputs.upload_artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: package-${{ runner.os }}
+          archive: false
           path: |
             ${{ env.PACKAGE_DIR }}/**/*.zip
             ${{ env.PACKAGE_DIR }}/**/*.tar.gz

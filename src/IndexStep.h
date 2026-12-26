@@ -8,7 +8,7 @@
 #include "PackageAdditionalInfo.h"
 #include "AltitudeDefs.h"
 
-class IndexStep /*: public QThread*/ : public BaseSteps {
+class IndexStep : public BaseSteps {
 Q_OBJECT
 public:
     QVector<PackageEntry> mFileListForDel;

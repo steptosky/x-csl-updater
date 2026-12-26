@@ -23,7 +23,7 @@ protected:
 private slots:
     void OkSlot();
     void CancelSlot();
-    void LangChangedSlot(int);
+    void LangChangedSlot(bool checked);
 
 private:
     Ui::Settings *m_ui;

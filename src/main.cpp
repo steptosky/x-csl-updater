@@ -43,6 +43,15 @@ void myMessageOutput(QtMsgType type, const QMessageLogContext & context, const Q
 
 int main(int argc, char * argv[]) {
     QApplication a(argc, argv);
+    QCoreApplication::setApplicationName(PROGRAM_NAME);
+    QCoreApplication::setApplicationVersion(gProgramVersion);
+#if defined(Q_OS_MACOS)
+    const QString dir = dataDir();
+    if (dir.isEmpty() || !QDir().mkpath(dir)) {
+        QMessageBox::critical(nullptr, PROGRAM_NAME, QApplication::tr("Cannot create data folder: ") + dir);
+        return 1;
+    }
+#endif
     //
     gLogFile.reset(new QFile(logFileName()));
     if (!gLogFile->open(QFile::WriteOnly | QFile::Text)) {

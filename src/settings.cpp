@@ -20,8 +20,8 @@ Settings::Settings(QWidget * parent)
     connect(this->m_ui->cancelButton, SIGNAL(pressed()), this, SLOT(CancelSlot()));
     connect(this->m_ui->OkButton, SIGNAL(pressed()), this, SLOT(OkSlot()));
 
-    connect(m_ui->checkRus, &QCheckBox::stateChanged, this, &Settings::LangChangedSlot);
-    connect(m_ui->checkEng, &QCheckBox::stateChanged, this, &Settings::LangChangedSlot);
+    connect(m_ui->checkRus, &QCheckBox::toggled, this, &Settings::LangChangedSlot);
+    connect(m_ui->checkEng, &QCheckBox::toggled, this, &Settings::LangChangedSlot);
 
     setupTranslator();
 }
@@ -39,8 +39,8 @@ void Settings::CancelSlot() {
     this->close();
 }
 
-void Settings::LangChangedSlot(int newState) {
-    if (newState){
+void Settings::LangChangedSlot(bool checked) {
+    if (checked) {
         QSettings settings(settingsFileName(), QSettings::IniFormat);
         if (this->m_ui->checkRus->isChecked()) {
             settings.setValue("lang", "ru");
@@ -57,8 +57,9 @@ void Settings::setupTranslator() {
     QApplication::removeTranslator(mTranslator);
     delete mTranslator;
     mTranslator = new QTranslator();
-    mTranslator->load(translationFileName(settings.value("lang", "en").toString()));
-    QApplication::installTranslator(mTranslator);
+    if (mTranslator->load(translationFileName(settings.value("lang", "en").toString()))) {
+        QApplication::installTranslator(mTranslator);
+    }
 }
 
 void Settings::LoadSettings() {

@@ -29,11 +29,11 @@ End-user installation and usage instructions are in the `docs/` folder:
     x-csl-indexes.idx
     11 - folder (a csl package)
     10 - file
-    15 - subfolder, used for deleting logic (to be able to delete subfolders), not used for updating
+    15 - subfolder, ignored during updates
     
     x-csl-indexes-for-delete.idx
-    id - not used
-    file or dir name - used to deletion
+    id - included in error messages for unsafe or invalid paths
+    path - file or directory to delete, as determined by the local file system
     the rest - not used
 
 ## License
