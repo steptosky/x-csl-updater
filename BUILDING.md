@@ -11,9 +11,9 @@ Run commands from the repository root and adjust the Qt paths to your installati
 
 ## Build
 
-### Windows (PowerShell)
+### Windows
 
-```powershell
+```text
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DQT_PATH="C:/Qt/6.10.3/msvc2022_64" -DCMAKE_INSTALL_PREFIX=Package
 cmake --build build --config Release --target X-CSL-Updater
 ```
