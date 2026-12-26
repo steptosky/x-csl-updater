@@ -100,14 +100,13 @@ MainWindow::MainWindow(QWidget * parent)
     // mUi->tableWidget->setColumnWidth(4, settings.value("sizeColWidth", 80).toInt());  //size
     // mUi->tableWidget->setColumnWidth(5, settings.value("statusColWidth", 120).toInt());  //status
     mUi->tableWidget->setColumnWidth(1, 150); //Title
-    mUi->tableWidget->setColumnWidth(3, 130); //Ver
     mUi->tableWidget->setColumnWidth(4, 80);  //size
     mUi->tableWidget->setColumnWidth(5, 120); //status
     auto * tableHeader = mUi->tableWidget->horizontalHeader();
     tableHeader->setStretchLastSection(false);
     tableHeader->setSectionResizeMode(1, QHeaderView::Fixed);    // Title
     tableHeader->setSectionResizeMode(2, QHeaderView::Stretch);  // Info
-    tableHeader->setSectionResizeMode(3, QHeaderView::Fixed);    // Version
+    tableHeader->setSectionResizeMode(3, QHeaderView::ResizeToContents); // Version
     tableHeader->setSectionResizeMode(4, QHeaderView::Fixed);    // Size
     tableHeader->setSectionResizeMode(5, QHeaderView::Fixed);    // Status
     auto * packageDelegate = new PackageDelegate(this);
