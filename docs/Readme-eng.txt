@@ -47,17 +47,8 @@ To check which libraries are missing, run this in the extracted folder:
    LC_ALL=C ldd ./plugins/platforms/libqxcb.so | grep "not found" | sort -u
 
 macOS:
-If an older version stores settings inside the .app, use Show Package Contents
-in Finder to save Contents/MacOS/settings.ini before replacing the app.
-Copy the file to the data folder described below before the first launch.
-
 1. Download the macOS .dmg disk image.
 2. Open the disk image and drag X-CSL-Updater.app to Applications.
-   Copies directly in /Applications and ~/Applications share the current user's data
-   folder at ~/Library/Application Support/X-CSL-Updater/.
-   For a portable copy, drag the .app to its own writable folder. This also works
-   in subfolders of Applications. The app stores settings.ini, log.txt and tmp/
-   beside the .app. Move the entire folder to keep your settings.
 3. Launch the copied application.
 
 --------------------------------------------------------------------------------
@@ -90,7 +81,6 @@ Quote paths containing spaces. The target folder is saved for future launches.
 Custom mode skips X-Plane checks, excludes additional client files, and takes
 precedence over --sim-target-dir. Folder controls are disabled for that run.
 Indexing does not start an update: select packages and click "Update" in the window.
-The -i and -d flags apply only to the current run. Each launch overwrites log.txt
-in the data folder (beside the executable on Windows and Linux).
+The -i and -d flags apply only to the current run. Each launch overwrites log.txt.
 On Windows, --help and --version display a message box instead of terminal output.
 Click "OK" to close the message box and exit the application.

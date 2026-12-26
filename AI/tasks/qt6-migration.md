@@ -7,10 +7,9 @@ Stages 1–4 are complete. Local builds produced a Windows x64 ZIP, a Linux x86_
 ## 5. GitHub Actions
 
 - [x] Update the shared workflow and check all four workflows with actionlint. Keep manual triggers and verify macOS architectures and signatures during packaging.
-- [x] [Build+Package[+Upload] run 51954809942](https://github.com/steptosky/x-csl-updater/actions/runs/51954809942) passed at `4987841` with Qt 6.10.3, MSVC 19.44, GCC 11.4 and Apple Clang 17. Runner images listed CMake 3.31.6 on Windows and Linux and 4.5.1 on macOS. No release was created.
-- [x] Download and check all three archives and their contents. The macOS executable passed the Universal check and the bundle passed signature verification.
-- [x] Update checkout to v7, upload-artifact to v7, download-artifact to v8 and action-gh-release to v3. Local tests with simulated GitHub services verified all four draft assets, both prerelease settings and missing-file failures.
-- [ ] After push, rerun Build+Package[+Upload] with uploads enabled. Check for Node.js warnings and confirm direct ZIP, tar.gz and DMG downloads.
+- [x] Update checkout to v7, upload-artifact to v7, download-artifact to v8 and action-gh-release to v3.
+- [x] [Make Draft Release](https://github.com/steptosky/x-csl-updater/actions/runs/51957121765) passed at `c81aced`. Verified direct ZIP, tar.gz and DMG downloads against their SHA-256 digests. Workflow logs confirmed all three packages and `changeLog.txt` uploaded to an unpublished draft. No tag was created.
+- [x] No Node.js 20 warnings in either run. Windows and Linux passed the [packaging run](https://github.com/steptosky/x-csl-updater/actions/runs/51957052796) and both downloads matched their digests. The run was canceled while macOS was queued. The same macOS job passed in the draft workflow.
 - [ ] Manually check native arm64 launch, startup without Qt installed and Gatekeeper on a downloaded DMG.
 
 ## 6. Final review
