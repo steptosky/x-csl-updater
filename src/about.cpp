@@ -8,6 +8,8 @@ About::About(QWidget * parent)
     m_ui(new Ui::About) {
 
     m_ui->setupUi(this);
+    m_ui->descriptionLabel->setBackgroundRole(QPalette::Base);
+    m_ui->descriptionLabel->setForegroundRole(QPalette::Text);
     setVersionInfo();
 
     m_ui->copyrights->setText(STS_XCSL_COPYRIGHT_XAR);
@@ -29,7 +31,10 @@ void About::setVersionInfo() const {
 void About::changeEvent(QEvent * e) {
     QDialog::changeEvent(e);
     switch (e->type()) {
-        case QEvent::PaletteChange: // Reload the HTML so links use the new palette.
+        case QEvent::PaletteChange:
+            // QLabel skips identical text, so force it to reload the link color.
+            m_ui->descriptionLabel->clear();
+            [[fallthrough]];
         case QEvent::LanguageChange:
             m_ui->retranslateUi(this);
             setVersionInfo();
