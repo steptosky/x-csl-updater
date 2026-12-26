@@ -69,6 +69,10 @@ Installing or updating CSL packages (all systems)
 5. Click "Update" and wait for the operation to finish.
 
 --------------------------------------------------------------------------------
+Support for light and dark color schemes depends on the platform and the selected style.
+For example, on Linux without a desktop environment, switching color schemes may have no effect.
+Learn more at https://doc.qt.io/qt-6/qstylehints.html#colorScheme-prop
+
 X-CSL-Updater supports Qt Style Sheets (.qss).
 Learn more at https://doc.qt.io/qt-6/stylesheet.html
 
