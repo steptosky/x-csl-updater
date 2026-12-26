@@ -12,7 +12,7 @@ cmake -S . -B build -G "Unix Makefiles" \
         -DCLEANUP_INSTALL_FIRST=ON
 
 # build
-cmake --build build --clean-first --config Release
+cmake --build build --clean-first --config Release --parallel "$(nproc)"
 
 # install
 cmake --install build --config Release

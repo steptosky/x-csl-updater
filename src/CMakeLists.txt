@@ -67,6 +67,10 @@ add_executable(${TARGET_NAME} WIN32 MACOSX_BUNDLE ${CM_FILES} "xcsl.icns")
 target_compile_features(${TARGET_NAME} PRIVATE cxx_std_17)
 
 if(MSVC)
+    if(CMAKE_GENERATOR MATCHES "^Visual Studio")
+        target_compile_options(${TARGET_NAME} PRIVATE /MP)
+    endif()
+
     string(REPLACE "\"" "" STRIPPED_QT_PATH "${QT_PATH}")
     set_target_properties(${TARGET_NAME} PROPERTIES
         VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:${TARGET_NAME}>"

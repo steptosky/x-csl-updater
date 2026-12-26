@@ -23,7 +23,7 @@ cmake --build build --config Release --target X-CSL-Updater
 ```sh
 export QT_PATH="$HOME/Qt/6.10.3/gcc_64"
 cmake -S . -B build -G "Unix Makefiles" -DQT_PATH="$QT_PATH" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=Package
-cmake --build build --target X-CSL-Updater
+cmake --build build --target X-CSL-Updater --parallel "$(nproc)"
 ```
 
 ### macOS Universal (terminal)
@@ -33,7 +33,7 @@ export QT_PATH="$HOME/Qt/6.10.3/macos"
 cmake -S . -B build -G "Unix Makefiles" -DQT_PATH="$QT_PATH" \
     -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64" -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=Package
-cmake --build build --target X-CSL-Updater
+cmake --build build --target X-CSL-Updater --parallel "$(sysctl -n hw.logicalcpu)"
 ```
 
 For Debug: use `--config Debug` on Windows or configure with `-DCMAKE_BUILD_TYPE=Debug` on Linux/macOS.
