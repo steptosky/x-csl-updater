@@ -6,25 +6,21 @@ set "SCRIPT_DIR=%SCRIPT_DIR:\=/%"
 call "%SCRIPT_DIR%setup-qt-env.bat" || goto :eof
 echo QT_PATH=%QT_PATH%
 
-set SLN_VERSION="Visual Studio 16 2019"
+set SLN_VERSION="Visual Studio 17 2022"
 
 set PROJ_DIR=build
 
-if not exist %PROJ_DIR% mkdir %PROJ_DIR%
-cd %PROJ_DIR%
 rem configure
-cmake -G %SLN_VERSION% ../ ^
+cmake -S . -B %PROJ_DIR% -G %SLN_VERSION% -A x64 ^
         "-DQT_PATH=%QT_PATH%" ^
-        "-DCMAKE_PREFIX_PATH=%QT_PATH%" ^
         -DCMAKE_BUILD_TYPE=Release ^
-        -DCMAKE_INSTALL_PREFIX=../Package ^
-        -DCLEANUP_INSTALL_FIRST=ON
+        -DCMAKE_INSTALL_PREFIX=Package ^
+        -DCLEANUP_INSTALL_FIRST=ON || exit /b 1
 
 rem build
-cmake --build . --clean-first --config Release
+cmake --build %PROJ_DIR% --clean-first --config Release || exit /b 1
 
 rem install
-cmake --build . --target INSTALL --config Release
+cmake --build %PROJ_DIR% --target INSTALL --config Release || exit /b 1
 
-cd ../
 pause

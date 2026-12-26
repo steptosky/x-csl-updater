@@ -98,8 +98,7 @@ bool UpdateStep::createDownloadingFile(PackageEntry inPackageEntry) {
 
     clearDownloadingFileState();
     mDownloadingFile = new QFile(downloadingFileName);
-    mDownloadingFile->open(QIODevice::WriteOnly);
-    if (!mDownloadingFile->isOpen()) {
+    if (!mDownloadingFile->open(QIODevice::WriteOnly)) {
         qWarning() << QString("Cannot write to file : <%1>; Reason: %2").arg(downloadingFileName).arg(mDownloadingFile->errorString());
         clearDownloadingFileState();
         return false;
