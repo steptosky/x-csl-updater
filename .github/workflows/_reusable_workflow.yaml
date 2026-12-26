@@ -53,7 +53,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.source_ref != '' && inputs.source_ref || github.ref }}
           fetch-depth: 0
@@ -102,9 +102,9 @@ jobs:
 
       - name: Upload artifacts
         if: inputs.do_install && inputs.upload_artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: package-${{ runner.os }}
+          archive: false
           path: |
             ${{ env.PACKAGE_DIR }}/**/*.zip
             ${{ env.PACKAGE_DIR }}/**/*.tar.gz
