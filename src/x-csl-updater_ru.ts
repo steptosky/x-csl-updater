@@ -77,7 +77,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="IndexStep.cpp" line="170"/>
         <source>Select the packages you want to update and click &quot;Update&quot;.</source>
-        <translation>Выберите пакет(ы), которые хотите обновить  и нажмите &quot;Обновить&quot;.</translation>
+        <translation>Выберите пакет(ы), которые хотите обновить и нажмите &quot;Обновить&quot;.</translation>
     </message>
     <message>
         <location filename="IndexStep.cpp" line="173"/>
@@ -156,7 +156,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="mainwindow.ui" line="334"/>
         <source>Select packages you want to update and click Update button.</source>
-        <translation>Выберите пакет, кторый вы хотите обновить и нажмите кнопку Обновить.</translation>
+        <translation>Выберите пакет, который вы хотите обновить и нажмите кнопку Обновить.</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="383"/>
@@ -209,7 +209,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="mainwindow.ui" line="470"/>
         <source>Cancel the current operation</source>
-        <translation>Отмена текущей  операции</translation>
+        <translation>Отмена текущей операции</translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="473"/>
@@ -350,7 +350,7 @@ p, li { white-space: pre-wrap; }
 Or the X-Plane installation located at the specified path is not valid or broken.
 You can try to reinstall or repair your X-Plane installation.</source>
         <translation>Указанный путь до исполняемого файла X-Plane не валиден!
-Или инсталяция X-Plane по указанному пути не валидна или сломана.
+Или инсталляция X-Plane по указанному пути не валидна или сломана.
 Вы можете попробовать переустановить X-Plane.</translation>
     </message>
     <message>
@@ -436,6 +436,11 @@ Note: no additional files will be installed/updated, only the X-CSL library file
 </context>
 <context>
     <name>QApplication</name>
+    <message>
+        <location filename="main.cpp" line="51"/>
+        <source>Cannot create data folder: </source>
+        <translation>Не удалось создать папку для данных: </translation>
+    </message>
     <message>
         <location filename="main.cpp" line="49"/>
         <source> :: ERROR!</source>
@@ -690,12 +695,12 @@ Note: no additional files will be installed/updated, only the X-CSL library file
     <message>
         <location filename="UpdateStep.cpp" line="248"/>
         <source>Error: Cannot get updating successfully done! The X-CSL library can be broken! See log file for details.</source>
-        <translation>Ошибка: Не могу выполнить обновление! X-CSL библиотека может быть повреждёна! См. лог-файл.</translation>
+        <translation>Ошибка: Не могу выполнить обновление! X-CSL библиотека может быть повреждена! См. лог-файл.</translation>
     </message>
     <message>
         <location filename="UpdateStep.cpp" line="249"/>
         <source>Reindexing is required to continue. Please click &quot;Index&quot; button.</source>
-        <translation>Переиндексация необходима чтобы продолжить.Нажмите кнопку «Индексировать».</translation>
+        <translation>Переиндексация необходима чтобы продолжить. Нажмите кнопку «Индексировать».</translation>
     </message>
     <message>
         <location filename="UpdateStep.cpp" line="255"/>
