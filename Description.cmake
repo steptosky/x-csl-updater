@@ -20,8 +20,8 @@ macro(loadDescription)
     set(LicenseType "Mozilla Public License 2.0 (MPL-2.0)")
 
     set(VersionMajorString "1")
-    set(VersionMinorString "3")
-    set(VersionPatchString "3")
+    set(VersionMinorString "4")
+    set(VersionPatchString "0")
 
     set(ReleaseTypeString "")
     set(InfoFilePrefix "STS_XCSL_")
