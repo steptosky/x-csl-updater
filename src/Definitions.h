@@ -52,15 +52,15 @@ inline extern QString settingsFileName(){
 
 inline extern QString networkUserAgent() {
 #if defined(Q_OS_WIN)
-    const QString os = QStringLiteral("windows");
+    const QString os = QStringLiteral("Windows");
 #elif defined(Q_OS_LINUX)
-    const QString os = QStringLiteral("linux");
+    const QString os = QStringLiteral("Linux");
 #elif defined(Q_OS_MACOS)
-    const QString os = QStringLiteral("macos");
+    const QString os = QStringLiteral("macOS");
 #else
     const QString os = QStringLiteral("unknown");
 #endif
-    return QString("%1/%2/%3").arg(PROGRAM_NAME, STS_XCSL_VERSION_STRING, os);
+    return QString("%1/%2-%3").arg(PROGRAM_NAME, STS_XCSL_VERSION_STRING, os);
 }
 
 inline extern QString translationFileName(const QString & inLangId) {

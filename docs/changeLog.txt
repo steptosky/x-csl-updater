@@ -1,11 +1,11 @@
 X.X.XXXX
 1.3.4
-- migrated to Qt6
-- universal binaries for MacOS (intel/arm)
-- added OS to the network requests User-Agent
+- migrated to Qt 6
+- added a universal macOS build for Intel and Apple Silicon
+- added the operating system to the User-Agent header
 - added appearance settings
-- updated end-user readme files
-- fixed some columns width on some platforms
+- fixed column widths on some platforms
+- updated the system requirements and user documentation (see Readme-eng.txt or Readme-ru.txt)
 
 05.07.2026
 1.3.3
