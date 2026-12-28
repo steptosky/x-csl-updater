@@ -1,7 +1,6 @@
 XX.XX.XXXX
 X.X.X
-- fixed semi fixed layout for settings window
-- 
+- fixed some widgets & windows layout issues
 
 28.12.2026
 1.4.0
