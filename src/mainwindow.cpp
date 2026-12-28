@@ -109,7 +109,8 @@ MainWindow::MainWindow(QWidget * parent)
     tableHeader->setSectionResizeMode(3, QHeaderView::ResizeToContents); // Version
     // tableHeader->setSectionResizeMode(4, QHeaderView::Fixed);    // Size
     tableHeader->setSectionResizeMode(4, QHeaderView::ResizeToContents);    // Size
-    tableHeader->setSectionResizeMode(5, QHeaderView::Fixed);    // Status
+    // tableHeader->setSectionResizeMode(5, QHeaderView::Fixed);    // Status
+    tableHeader->setSectionResizeMode(5, QHeaderView::ResizeToContents);    // Status
     mUi->tableWidget->setStyleSheet("QTableWidget::item { padding: 0px 12px; }");
     auto * packageDelegate = new PackageDelegate(this);
     mUi->tableWidget->setItemDelegateForColumn(2, packageDelegate);

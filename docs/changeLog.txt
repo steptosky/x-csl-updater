@@ -1,4 +1,8 @@
 28.12.2026
+1.4.1
+- fixed some widgets & windows layout issues
+
+28.12.2026
 1.4.0
 - migrated to Qt 6
 - added a universal macOS build for Intel and Apple Silicon
