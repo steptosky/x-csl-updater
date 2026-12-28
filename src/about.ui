@@ -209,12 +209,6 @@ p, li { white-space: pre-wrap; }
             <height>0</height>
            </size>
           </property>
-          <property name="maximumSize">
-           <size>
-            <width>500</width>
-            <height>16777215</height>
-           </size>
-          </property>
           <property name="text">
            <string notr="true">UNDEFINED</string>
           </property>
@@ -236,12 +230,6 @@ p, li { white-space: pre-wrap; }
            <size>
             <width>350</width>
             <height>0</height>
-           </size>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>10000</width>
-            <height>16777215</height>
            </size>
           </property>
           <property name="text">
@@ -266,12 +254,6 @@ p, li { white-space: pre-wrap; }
             <height>0</height>
            </size>
           </property>
-          <property name="maximumSize">
-           <size>
-            <width>1000</width>
-            <height>16777215</height>
-           </size>
-          </property>
           <property name="text">
            <string notr="true">UNDEFINED</string>
           </property>
@@ -294,12 +276,6 @@ p, li { white-space: pre-wrap; }
             <height>0</height>
            </size>
           </property>
-          <property name="maximumSize">
-           <size>
-            <width>10000</width>
-            <height>16777215</height>
-           </size>
-          </property>
           <property name="text">
            <string notr="true">UNDEFINED</string>
           </property>
@@ -320,12 +296,6 @@ p, li { white-space: pre-wrap; }
            <size>
             <width>200</width>
             <height>0</height>
-           </size>
-          </property>
-          <property name="maximumSize">
-           <size>
-            <width>10000</width>
-            <height>16777215</height>
            </size>
           </property>
           <property name="text">
