@@ -20,20 +20,47 @@ static const QString gSimPluginsDir = "Resources/plugins";
 // static const QString gXIvApResDir = gSimPluginsDir + "/X-IvAp Resources";
 // static const QString gXIvApCslDir = gXIvApResDir + "/CSL";
 
+inline QString dataDir() {
+    const QString dir = QApplication::applicationDirPath();
+#if defined(Q_OS_MACOS)
+    if (dir.endsWith(".app/Contents/MacOS", Qt::CaseInsensitive)) {
+        const QString parent = QDir(dir + "/../../..").canonicalPath();
+        // Only apps directly in an Applications folder share user data.
+        const auto locations = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
+        for (const QString &location : locations) {
+            if (QDir(location).canonicalPath() == parent) {
+                return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+            }
+        }
+        return parent;
+    }
+#endif
+    return dir;
+}
+
 inline extern QString tempDir(){
-    return QApplication::applicationDirPath() + "/tmp";
+    return dataDir() + "/tmp";
 }
 
 inline extern QString logFileName(){
-    return QApplication::applicationDirPath() + "/log.txt";
+    return dataDir() + "/log.txt";
 }
 
 inline extern QString settingsFileName(){
-    return QApplication::applicationDirPath() + "/settings.ini";
+    return dataDir() + "/settings.ini";
 }
 
 inline extern QString networkUserAgent() {
-    return QString("%1/%2").arg(PROGRAM_NAME, STS_XCSL_VERSION_STRING);
+#if defined(Q_OS_WIN)
+    const QString os = QStringLiteral("Windows");
+#elif defined(Q_OS_LINUX)
+    const QString os = QStringLiteral("Linux");
+#elif defined(Q_OS_MACOS)
+    const QString os = QStringLiteral("macOS");
+#else
+    const QString os = QStringLiteral("unknown");
+#endif
+    return QString("%1/%2-%3").arg(PROGRAM_NAME, STS_XCSL_VERSION_STRING, os);
 }
 
 inline extern QString translationFileName(const QString & inLangId) {

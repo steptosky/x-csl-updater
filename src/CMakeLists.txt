@@ -42,23 +42,17 @@ if (${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
 elseif (${CMAKE_CXX_COMPILER_ID} STREQUAL AppleClang)
 
 	message ("Building <${PROJECT}> using settings for <${CMAKE_CXX_COMPILER_ID}> compiler")
-	set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unknown-pragmas -std=c++11")
+	set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unknown-pragmas")
 
     set(MACOSX_BUNDLE_BUNDLE_NAME ${PROJECT})
     set(MACOSX_BUNDLE_GUI_IDENTIFIER "com.steptosky.X-CSL-Updater")
     set(MACOSX_BUNDLE_INFO_STRING "A Software for the X-CSL-Package project.")
     set(MACOSX_BUNDLE_ICON_FILE "xcsl.icns")
-    set (CMAKE_SHARED_LINKER_FLAGS
-            "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-rpath,'@executable_path/../Frameworks/'"
-    )
 
 else ()
 
 	message ("Building <${PROJECT}> using settings for <${CMAKE_CXX_COMPILER_ID}> compiler")
-	set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unknown-pragmas -std=c++11 -no-pie")
-	set (CMAKE_SHARED_LINKER_FLAGS
-    		"${CMAKE_SHARED_LINKER_FLAGS} -Wl,-rpath,'$ORIGIN/'"
-	)
+	set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-unknown-pragmas -no-pie")
 
 endif ()
 
@@ -66,14 +60,17 @@ endif ()
 # global definitions
 
 # Find the Qt libraries
-find_package(Qt5Widgets)
-find_package(Qt5Network)
-#find_package(Qt5LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
 
 # Tell CMake to create the ${PROJECT} executable
 add_executable(${TARGET_NAME} WIN32 MACOSX_BUNDLE ${CM_FILES} "xcsl.icns")
+target_compile_features(${TARGET_NAME} PRIVATE cxx_std_17)
 
 if(MSVC)
+    if(CMAKE_GENERATOR MATCHES "^Visual Studio")
+        target_compile_options(${TARGET_NAME} PRIVATE /MP)
+    endif()
+
     string(REPLACE "\"" "" STRIPPED_QT_PATH "${QT_PATH}")
     set_target_properties(${TARGET_NAME} PROPERTIES
         VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:${TARGET_NAME}>"
@@ -87,8 +84,7 @@ endif()
 # -----------------------------------------------------------------------#
 # Global Libraries linkage 
 
-target_link_libraries (${TARGET_NAME} Qt5::Widgets)
-target_link_libraries (${TARGET_NAME} Qt5::Network)
+target_link_libraries(${TARGET_NAME} PRIVATE Qt6::Widgets Qt6::Network)
 
 if (APPLE)
     set_target_properties(${TARGET_NAME}
@@ -103,17 +99,6 @@ set_target_properties(${TARGET_NAME}
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin
 )
-
-# Copy Qt libs
-# if (NOT APPLE)
-#     add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
-#         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-#         $<TARGET_FILE:Qt5::Core> $<TARGET_FILE_DIR:${PROJECT}>
-#         $<TARGET_FILE:Qt5::Network> $<TARGET_FILE_DIR:${PROJECT}>
-#         $<TARGET_FILE:Qt5::Gui> $<TARGET_FILE_DIR:${PROJECT}>
-#         $<TARGET_FILE:Qt5::Widgets> $<TARGET_FILE_DIR:${PROJECT}>
-#     )
-# endif()
 
 # Install script
 include(${CMAKE_SOURCE_DIR}/Install.cmake)

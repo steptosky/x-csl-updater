@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.19)
+cmake_minimum_required(VERSION 3.31)
 
 if(DEFINED QT_PATH AND NOT QT_PATH STREQUAL "")
     set(resolved_qt_path "${QT_PATH}")

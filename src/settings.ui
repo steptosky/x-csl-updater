@@ -3,26 +3,26 @@
  <class>Settings</class>
  <widget class="QDialog" name="Settings">
   <property name="windowModality">
-   <enum>Qt::WindowModal</enum>
+   <enum>Qt::WindowModality::WindowModal</enum>
   </property>
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
     <width>560</width>
-    <height>230</height>
+    <height>250</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
     <width>560</width>
-    <height>230</height>
+    <height>250</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
     <width>561</width>
-    <height>230</height>
+    <height>250</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -31,267 +31,422 @@
   <property name="locale">
    <locale language="English" country="UnitedStates"/>
   </property>
-  <layout class="QGridLayout" name="gridLayout_5">
-   <item row="0" column="0">
-    <layout class="QGridLayout" name="gridLayout">
-     <item row="0" column="0" colspan="3">
-      <widget class="QTabWidget" name="tabWidget">
-       <property name="enabled">
-        <bool>true</bool>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0" colspan="4">
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>530</width>
+       <height>162</height>
+      </size>
+     </property>
+     <property name="toolTip">
+      <string/>
+     </property>
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab">
+      <property name="minimumSize">
+       <size>
+        <width>525</width>
+        <height>133</height>
+       </size>
+      </property>
+      <attribute name="title">
+       <string>Server</string>
+      </attribute>
+      <widget class="QWidget" name="serverLayoutWidget">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>9</y>
+         <width>511</width>
+         <height>121</height>
+        </rect>
        </property>
-       <property name="minimumSize">
-        <size>
-         <width>530</width>
-         <height>162</height>
-        </size>
-       </property>
-       <property name="toolTip">
-        <string/>
-       </property>
-       <property name="currentIndex">
-        <number>0</number>
-       </property>
-       <widget class="QWidget" name="tab">
-        <property name="minimumSize">
-         <size>
-          <width>525</width>
-          <height>133</height>
-         </size>
+       <layout class="QGridLayout" name="gridLayout_2">
+        <property name="spacing">
+         <number>6</number>
         </property>
-        <attribute name="title">
-         <string>Server</string>
-        </attribute>
-        <widget class="QWidget" name="serverLayoutWidget">
-         <property name="geometry">
-          <rect>
-           <x>10</x>
-           <y>9</y>
-           <width>511</width>
-           <height>121</height>
-          </rect>
-         </property>
-         <layout class="QGridLayout" name="gridLayout_2">
-          <property name="spacing">
-           <number>6</number>
+        <item row="0" column="0">
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string>Server 1:</string>
           </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="server1">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="toolTip">
+           <string>Server address #1</string>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="QCheckBox" name="checkBox_1">
+          <property name="toolTip">
+           <string>The program will use the selected server</string>
+          </property>
+          <property name="text">
+           <string>Use</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">CheckGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="label_2">
+          <property name="text">
+           <string>Server 2:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="server2">
+          <property name="toolTip">
+           <string>Server address #2</string>
+          </property>
+          <property name="whatsThis">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="2">
+         <widget class="QCheckBox" name="checkBox_2">
+          <property name="toolTip">
+           <string>The program will use the selected server</string>
+          </property>
+          <property name="text">
+           <string>Use</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">CheckGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="label_3">
+          <property name="text">
+           <string>Server 3:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="server3">
+          <property name="toolTip">
+           <string>Server address #3</string>
+          </property>
+          <property name="whatsThis">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="2">
+         <widget class="QCheckBox" name="checkBox_3">
+          <property name="toolTip">
+           <string>The program will use the selected server</string>
+          </property>
+          <property name="text">
+           <string>Use</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">CheckGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="label_4">
+          <property name="text">
+           <string>Server 4:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="server4">
+          <property name="toolTip">
+           <string>Server address #4</string>
+          </property>
+          <property name="whatsThis">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="2">
+         <widget class="QCheckBox" name="checkBox_4">
+          <property name="toolTip">
+           <string>The program will use the selected server</string>
+          </property>
+          <property name="text">
+           <string>Use</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">CheckGroup</string>
+          </attribute>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="tab_2">
+      <attribute name="title">
+       <string>Lang</string>
+      </attribute>
+      <widget class="QWidget" name="langLayoutWidget">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>10</y>
+         <width>471</width>
+         <height>51</height>
+        </rect>
+       </property>
+       <layout class="QGridLayout" name="gridLayout_4">
+        <item row="0" column="0">
+         <widget class="QCheckBox" name="checkRus">
+          <property name="text">
+           <string>Русский</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">LangGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QCheckBox" name="checkEng">
+          <property name="text">
+           <string>English</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">LangGroup</string>
+          </attribute>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="tab_3">
+      <attribute name="title">
+       <string>Appearance</string>
+      </attribute>
+      <layout class="QGridLayout" name="gridLayout_6">
+       <item row="0" column="0">
+        <widget class="QLabel" name="labelStyle">
+         <property name="text">
+          <string>Style:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="comboBoxStyle">
+         <property name="toolTip">
+          <string>Choose how buttons, menus and other controls look. Default lets Qt choose a style for your system.</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>Default</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="labelColorScheme">
+         <property name="text">
+          <string>Color Scheme:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QComboBox" name="comboBoxColorScheme">
+         <property name="toolTip">
+          <string>Choose Light or Dark, or select System to follow your device's settings. Some styles only support one color scheme.</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>System</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Light</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Dark</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="2" column="0" colspan="2">
+        <widget class="QGroupBox" name="groupBox">
+         <property name="toolTip">
+          <string>A Qt style sheet can override colors, fonts, borders and spacing in the selected style.</string>
+         </property>
+         <property name="title">
+          <string>Custom Qt Style Sheet (.qss)</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_3">
           <item row="0" column="0">
-           <widget class="QLabel" name="label">
+           <widget class="QCheckBox" name="checkCustomQss">
+            <property name="toolTip">
+             <string>Apply the selected style sheet. Uncheck to stop using it without clearing the file path.</string>
+            </property>
             <property name="text">
-             <string>Server 1:</string>
+             <string>Enable</string>
             </property>
            </widget>
           </item>
           <item row="0" column="1">
-           <widget class="QLineEdit" name="server1">
-            <property name="enabled">
-             <bool>false</bool>
+           <widget class="QPushButton" name="ButtonCustomQssClear">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>24</height>
+             </size>
             </property>
             <property name="toolTip">
-             <string>Server address #1</string>
+             <string>Clear the file path without deleting the style sheet.</string>
             </property>
-            <property name="readOnly">
-             <bool>true</bool>
+            <property name="text">
+             <string>Clear</string>
             </property>
            </widget>
           </item>
           <item row="0" column="2">
-           <widget class="QCheckBox" name="checkBox_1">
+           <widget class="QPushButton" name="ButtonCustomQssBrowse">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>24</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>70</width>
+              <height>24</height>
+             </size>
+            </property>
             <property name="toolTip">
-             <string>The program will use the selected server</string>
+             <string>Choose a .qss file even if the custom style sheet is disabled.</string>
             </property>
             <property name="text">
-             <string>Use</string>
-            </property>
-            <attribute name="buttonGroup">
-             <string notr="true">CheckGroup</string>
-            </attribute>
-           </widget>
-          </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="label_2">
-            <property name="text">
-             <string>Server 2:</string>
+             <string>Browse...</string>
             </property>
            </widget>
           </item>
-          <item row="1" column="1">
-           <widget class="QLineEdit" name="server2">
+          <item row="1" column="0" colspan="3">
+           <widget class="QLineEdit" name="lineCustomQss">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>22</height>
+             </size>
+            </property>
             <property name="toolTip">
-             <string>Server address #2</string>
+             <string>Enter or paste the path to a Qt style sheet (.qss).</string>
             </property>
             <property name="whatsThis">
              <string/>
             </property>
-           </widget>
-          </item>
-          <item row="1" column="2">
-           <widget class="QCheckBox" name="checkBox_2">
-            <property name="toolTip">
-             <string>The program will use the selected server</string>
+            <property name="placeholderText">
+             <string>none</string>
             </property>
-            <property name="text">
-             <string>Use</string>
-            </property>
-            <attribute name="buttonGroup">
-             <string notr="true">CheckGroup</string>
-            </attribute>
-           </widget>
-          </item>
-          <item row="2" column="0">
-           <widget class="QLabel" name="label_3">
-            <property name="text">
-             <string>Server 3:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QLineEdit" name="server3">
-            <property name="toolTip">
-             <string>Server address #3</string>
-            </property>
-            <property name="whatsThis">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="2">
-           <widget class="QCheckBox" name="checkBox_3">
-            <property name="toolTip">
-             <string>The program will use the selected server</string>
-            </property>
-            <property name="text">
-             <string>Use</string>
-            </property>
-            <attribute name="buttonGroup">
-             <string notr="true">CheckGroup</string>
-            </attribute>
-           </widget>
-          </item>
-          <item row="3" column="0">
-           <widget class="QLabel" name="label_4">
-            <property name="text">
-             <string>Server 4:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QLineEdit" name="server4">
-            <property name="toolTip">
-             <string>Server address #4</string>
-            </property>
-            <property name="whatsThis">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="2">
-           <widget class="QCheckBox" name="checkBox_4">
-            <property name="toolTip">
-             <string>The program will use the selected server</string>
-            </property>
-            <property name="text">
-             <string>Use</string>
-            </property>
-            <attribute name="buttonGroup">
-             <string notr="true">CheckGroup</string>
-            </attribute>
            </widget>
           </item>
          </layout>
         </widget>
-       </widget>
-       <widget class="QWidget" name="tab_2">
-        <attribute name="title">
-         <string>Lang</string>
-        </attribute>
-        <widget class="QWidget" name="langLayoutWidget">
-         <property name="geometry">
-          <rect>
-           <x>20</x>
-           <y>10</y>
-           <width>471</width>
-           <height>51</height>
-          </rect>
-         </property>
-         <layout class="QGridLayout" name="gridLayout_4">
-          <item row="0" column="0">
-           <widget class="QCheckBox" name="checkRus">
-            <property name="text">
-             <string>Русский</string>
-            </property>
-            <attribute name="buttonGroup">
-             <string notr="true">LangGroup</string>
-            </attribute>
-           </widget>
-          </item>
-          <item row="1" column="0">
-           <widget class="QCheckBox" name="checkEng">
-            <property name="text">
-             <string>English</string>
-            </property>
-            <attribute name="buttonGroup">
-             <string notr="true">LangGroup</string>
-            </attribute>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </widget>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <spacer name="horizontalSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item row="1" column="1">
-      <widget class="QPushButton" name="cancelButton">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="toolTip">
-        <string>Click to cancel changes</string>
-       </property>
-       <property name="text">
-        <string>Cancel</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="2">
-      <widget class="QPushButton" name="OkButton">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="toolTip">
-        <string>Click to save changes</string>
-       </property>
-       <property name="text">
-        <string>OK</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <spacer name="horizontalSpacer">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>296</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item row="1" column="1">
+    <widget class="QPushButton" name="cancelButton">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="toolTip">
+      <string>Click to cancel changes</string>
+     </property>
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+     <property name="default">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="2">
+    <widget class="QPushButton" name="applyButton">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="toolTip">
+      <string>Save and apply changes without closing this window.</string>
+     </property>
+     <property name="text">
+      <string>Apply</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="3">
+    <widget class="QPushButton" name="OkButton">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="toolTip">
+      <string>Click to save changes</string>
+     </property>
+     <property name="text">
+      <string>OK</string>
+     </property>
+    </widget>
    </item>
   </layout>
  </widget>
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="CheckGroup"/>
   <buttongroup name="LangGroup"/>
+  <buttongroup name="CheckGroup"/>
  </buttongroups>
 </ui>

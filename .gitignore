@@ -33,6 +33,9 @@ Project_vs2015x64/
 src\Info.h
 bin/
 build/
+/tmp/
+cmake-build-qt6-*/
+.run/*.local.run.xml
 Package/
 src\x-csl-updater-win32.aps
 src/Info.h
@@ -44,3 +47,4 @@ TestServer/www/
 ReadyPackages/
 Project_vs2016x64/*
 Project_vs2019x64/*
+Project_vs2022x64/

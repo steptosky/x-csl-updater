@@ -11,6 +11,16 @@ The X-CSL-Package project is a centralized CSL model library for displaying IVAO
 The project is developed, maintained and served by the X-AiR and StepToSky Teams.
 It can be installed and continuously updated using this X-CSL-Updater software.
 
+### Documentation
+
+This root README provides a project overview, technical details, and licensing information for developers.  
+See [Building X-CSL-Updater](BUILDING.md) for build and packaging instructions.
+
+End-user installation and usage instructions are in the `docs/` folder:
+
+- [English](docs/Readme-eng.txt)
+- [Русский](docs/Readme-ru.txt)
+
 ### A bit of technical details as a reminder:
 
     index files format:
@@ -19,11 +29,11 @@ It can be installed and continuously updated using this X-CSL-Updater software.
     x-csl-indexes.idx
     11 - folder (a csl package)
     10 - file
-    15 - subfolder, used for deleting logic (to be able to delete subfolders), not used for updating
+    15 - subfolder, ignored during updates
     
     x-csl-indexes-for-delete.idx
-    id - not used
-    file or dir name - used to deletion
+    id - included in error messages for unsafe or invalid paths
+    path - file or directory to delete, as determined by the local file system
     the rest - not used
 
 ## License

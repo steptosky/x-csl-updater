@@ -21,109 +21,75 @@ install(CODE [=[
 # -----------------------------------------------------------------------#
 # setup variables
 
-set(VERSION ${VersionMajorString}.${VersionMinorString}.${VersionPatchString})
-set(vcs_revision ${vcs_revision})
-
-set(SOURCE_DIR ${CMAKE_SOURCE_DIR})
-set(BASE_DIR ${CMAKE_INSTALL_PREFIX})
 set(DEPLOY_DIR_REL Deployed)
-set(PACKAGE_DIR_REL Packaged)
-set(DEPLOY_DIR ${BASE_DIR}/${DEPLOY_DIR_REL})
-set(PACKAGE_DIR ${BASE_DIR}/${PACKAGE_DIR_REL})
-
-set(TARGET_FILE $<TARGET_FILE:${PROJECT}>)
-set(TARGET_FILE_DIR $<TARGET_FILE_DIR:${PROJECT}>)
-set(TARGET_FILE_NAME $<TARGET_FILE_NAME:${PROJECT}>)
-
-if (APPLE)
-    set(TARGET_BUNDLE $<TARGET_BUNDLE_DIR:${PROJECT}>)
-    set(TARGET_BUNDLE_DIR $<PATH:GET_PARENT_PATH,$<TARGET_BUNDLE_DIR:${PROJECT}>>)
-    set(TARGET_BUNDLE_DIR_NAME $<TARGET_BUNDLE_DIR_NAME:${PROJECT}>)
-endif()
-
-# -----------------------------------------------------------------------#
-# some printing, variables are expanding on configure time!
-
-install(CODE "message(\"PROJECT: ${PROJECT}\")")
-install(CODE "message(\"VERSION: ${VERSION}\")")
-install(CODE "message(\"vcs_revision: ${vcs_revision}\")")
-
-#install(CODE "message(\"QT_PATH: ${QT_PATH}\")")
-install(CODE "message(\"SOURCE_DIR: ${SOURCE_DIR}\")")
-install(CODE "message(\"BASE_DIR: ${BASE_DIR}\")")
-install(CODE "message(\"DEPLOY_DIR: ${DEPLOY_DIR}\")")
-install(CODE "message(\"PACKAGE_DIR: ${PACKAGE_DIR}\")")
 
 # -----------------------------------------------------------------------#
 # grab variables to Install context
-
-install(CODE "set(QT_PATH ${QT_PATH})")
-install(CODE "set(PROJECT ${PROJECT})")
-install(CODE "set(VERSION ${VERSION})")
-install(CODE "set(vcs_revision ${vcs_revision})")
-
-install(CODE "set(SOURCE_DIR ${SOURCE_DIR})")
-install(CODE "set(BASE_DIR ${BASE_DIR})")
-install(CODE "set(DEPLOY_DIR_REL ${DEPLOY_DIR_REL})")
-install(CODE "set(PACKAGE_DIR_REL ${PACKAGE_DIR_REL})")
-install(CODE "set(DEPLOY_DIR ${DEPLOY_DIR})")
-install(CODE "set(PACKAGE_DIR ${PACKAGE_DIR})")
-
-install(CODE "set(TARGET_FILE ${TARGET_FILE})")
-install(CODE "set(TARGET_FILE_DIR ${TARGET_FILE_DIR})")
-install(CODE "set(TARGET_FILE_NAME ${TARGET_FILE_NAME})")
-
-install(CODE "message(\"TARGET_FILE: ${TARGET_FILE}\")")
-install(CODE "message(\"TARGET_FILE_DIR: ${TARGET_FILE_DIR}\")")
-install(CODE "message(\"TARGET_FILE_NAME: ${TARGET_FILE_NAME}\")")
-
-if (APPLE)
-    install(CODE "set(TARGET_BUNDLE ${TARGET_BUNDLE})")
-    install(CODE "set(TARGET_BUNDLE_DIR ${TARGET_BUNDLE_DIR})")
-    install(CODE "set(TARGET_BUNDLE_DIR_NAME ${TARGET_BUNDLE_DIR_NAME})")
-
-    install(CODE "message(\"TARGET_BUNDLE: ${TARGET_BUNDLE}\")")
-    install(CODE "message(\"TARGET_BUNDLE_DIR: ${TARGET_BUNDLE_DIR}\")")
-    install(CODE "message(\"TARGET_BUNDLE_DIR_NAME: ${TARGET_BUNDLE_DIR_NAME}\")")    
-endif()
+# Expand project metadata at configure time and CMAKE_INSTALL_PREFIX at install time.
+install(CODE "
+    set(PROJECT \"${PROJECT}\")
+    set(VERSION \"${VersionMajorString}.${VersionMinorString}.${VersionPatchString}\")
+    set(vcs_revision \"${vcs_revision}\")
+    set(SOURCE_DIR \"${CMAKE_SOURCE_DIR}\")
+    set(DEPLOY_DIR \"\${CMAKE_INSTALL_PREFIX}/${DEPLOY_DIR_REL}\")
+    set(PACKAGE_DIR \"\${CMAKE_INSTALL_PREFIX}/Packaged\")
+")
 
 # -----------------------------------------------------------------------#
 # cleanup
 
 if (CLEANUP_INSTALL_FIRST)
-    install(CODE "message(\"Cleaning up install dirs...\")")
-    install(CODE "file(REMOVE_RECURSE ${DEPLOY_DIR})")
-    install(CODE "file(REMOVE_RECURSE ${PACKAGE_DIR})")
+    install(CODE [[file(REMOVE_RECURSE "${DEPLOY_DIR}" "${PACKAGE_DIR}")]])
 endif()
 
 # -----------------------------------------------------------------------#
 # create dirs
 
-install(CODE "file(MAKE_DIRECTORY ${DEPLOY_DIR})")
-install(CODE "file(MAKE_DIRECTORY ${PACKAGE_DIR})")
+install(CODE [[file(MAKE_DIRECTORY "${PACKAGE_DIR}")]])
 
 # -----------------------------------------------------------------------#
 # deploying
+# Deploy the application at the root of the portable package.
+
+install(TARGETS ${PROJECT}
+    RUNTIME DESTINATION ${DEPLOY_DIR_REL}
+    BUNDLE DESTINATION ${DEPLOY_DIR_REL}
+)
+
+set(deploy_options)
+if (MSVC)
+    set(deploy_options
+        NO_COMPILER_RUNTIME
+        DEPLOY_TOOL_OPTIONS --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw --release
+    )
+elseif (APPLE)
+    set_target_properties(${PROJECT} PROPERTIES INSTALL_RPATH "@executable_path/../Frameworks")
+    set(deploy_options DEPLOY_TOOL_OPTIONS -codesign=-)
+else ()
+    set_target_properties(${PROJECT} PROPERTIES INSTALL_RPATH "$ORIGIN/lib")
+    set(deploy_options INCLUDE_PLUGINS qwayland)
+endif()
+
+qt_generate_deploy_app_script(
+    TARGET ${PROJECT}
+    OUTPUT_SCRIPT deploy_script
+    NO_TRANSLATIONS
+    ${deploy_options}
+)
+
+# Qt deploys relative to the install prefix. Keep Packaged outside that tree.
+install(CODE "
+    block()
+        set(CMAKE_INSTALL_PREFIX \"\${DEPLOY_DIR}\")
+        set(QT_DEPLOY_BIN_DIR .)
+        set(QT_DEPLOY_LIB_DIR lib)
+        include(\"${deploy_script}\")
+    endblock()
+")
 
 if (MSVC)
-    install(TARGETS ${PROJECT}
-        CONFIGURATIONS Release
-        RUNTIME DESTINATION ${DEPLOY_DIR}
-    )
-    install(SCRIPT "${CMAKE_SOURCE_DIR}/Install-windeployqt.cmake")
-
-elseif (APPLE)
-    install(SCRIPT "${CMAKE_SOURCE_DIR}/Install-macdeployqt.cmake")
-    install(
-        DIRECTORY
-        ${TARGET_BUNDLE}
-        DESTINATION ${DEPLOY_DIR}
-        USE_SOURCE_PERMISSIONS
-    )
-
-else ()
-    install(SCRIPT "${CMAKE_SOURCE_DIR}/Install-lindeployqt.cmake")
-    
+    # Qt 6.10.3 windeployqt copies icuuc.dll, which Windows already provides.
+    install(CODE [[file(REMOVE "${DEPLOY_DIR}/icuuc.dll")]])
 endif()
 
 # -----------------------------------------------------------------------#
@@ -132,7 +98,7 @@ endif()
 install(
     DIRECTORY 
     ${CMAKE_SOURCE_DIR}/docs/
-    DESTINATION ${DEPLOY_DIR}
+    DESTINATION ${DEPLOY_DIR_REL}
     FILES_MATCHING PATTERN "*.txt"
 )
 
@@ -140,13 +106,13 @@ install(
     FILES
     ${CMAKE_SOURCE_DIR}/LICENSE
     ${CMAKE_SOURCE_DIR}/TRADEMARKS.md
-    DESTINATION ${DEPLOY_DIR}
+    DESTINATION ${DEPLOY_DIR_REL}
 )
 
 install(
     DIRECTORY
     ${CMAKE_SOURCE_DIR}/Licenses/
-    DESTINATION ${DEPLOY_DIR}/Licenses
+    DESTINATION ${DEPLOY_DIR_REL}/Licenses
 )
 
 # -----------------------------------------------------------------------#
